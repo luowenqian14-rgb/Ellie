@@ -76,6 +76,8 @@ $('birthday-form').addEventListener('submit', (event) => {
   gift.classList.add('open');
   window.setTimeout(() => gate.remove(), 1250);
   scatterTree(true);
+  audio.currentTime = 0;
+  audio.play().then(() => { $('music-status').textContent = 'A little warmth, just for this moment.'; }).catch(() => { $('music-status').textContent = 'Your browser blocked automatic sound. Tap “Play the music” to start it.'; });
   window.setTimeout(() => { scatterTree(false); gift.classList.add('revealed'); }, reducedMotion ? 0 : 2400);
 });
 
