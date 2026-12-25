@@ -88,7 +88,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, 1, .1, 80);
 camera.position.set(0, .1, 9.5);
 const tree = new THREE.Group();
-tree.position.y = -.18;
+tree.position.y = -.62;
 scene.add(tree);
 const clock = new THREE.Clock();
 const mobile = matchMedia('(max-width: 680px)').matches;
@@ -98,7 +98,7 @@ const wanderPositions = new Float32Array(pointCount * 3);
 const pointColors = new Float32Array(pointCount * 3);
 const pointSizes = new Float32Array(pointCount);
 const pointSeeds = new Float32Array(pointCount);
-const palette = [new THREE.Color('#244b3e'), new THREE.Color('#38674c'), new THREE.Color('#71936a'), new THREE.Color('#d7bf7c'), new THREE.Color('#e9d9a8')];
+const palette = [new THREE.Color('#3f8d62'), new THREE.Color('#64ac72'), new THREE.Color('#a5c982'), new THREE.Color('#e1c779'), new THREE.Color('#fff0bc')];
 for (let i = 0; i < pointCount; i++) {
   const v = Math.pow(Math.random(), .74);
   const y = -2.22 + v * 4.08;
@@ -117,7 +117,7 @@ for (let i = 0; i < pointCount; i++) {
   wanderPositions[j + 2] = Math.sin(scatterAngle) * spread;
   const color = palette[Math.random() < .79 ? Math.floor(Math.random() * 3) : 3 + Math.floor(Math.random() * 2)];
   pointColors[j] = color.r; pointColors[j + 1] = color.g; pointColors[j + 2] = color.b;
-  pointSizes[i] = .65 + Math.random() * 1.3;
+  pointSizes[i] = .9 + Math.random() * 1.55;
   pointSeeds[i] = Math.random() * 6.28;
 }
 const particleGeometry = new THREE.BufferGeometry();
@@ -129,8 +129,8 @@ particleGeometry.setAttribute('aSeed', new THREE.BufferAttribute(pointSeeds, 1))
 const particleMaterial = new THREE.ShaderMaterial({
   uniforms: { uTime: { value: 0 }, uScatter: { value: 0 }, uPixelRatio: { value: renderer.getPixelRatio() } },
   vertexShader: `uniform float uTime; uniform float uScatter; uniform float uPixelRatio; attribute vec3 aWander; attribute vec3 aColor; attribute float aSize; attribute float aSeed; varying vec3 vColor; varying float vAlpha;
-    void main(){ vec3 p=mix(position,aWander,uScatter); p.x += sin(uTime*.52+aSeed)*.018*(1.0-uScatter); p.y += cos(uTime*.38+aSeed*1.7)*.025*(1.0-uScatter); vec4 mv=modelViewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*mv; float pulse=.77+.23*sin(uTime*1.15+aSeed); gl_PointSize=(aSize*(1.0+uScatter*.6)*uPixelRatio)*pulse*(8.4/-mv.z); vColor=aColor; vAlpha=(.56+.34*pulse)*(1.0-uScatter*.17); }`,
-  fragmentShader: `varying vec3 vColor; varying float vAlpha; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; float core=smoothstep(.5,.04,d); float halo=smoothstep(.5,.22,d)*.36; gl_FragColor=vec4(vColor, (core+halo)*vAlpha); }`,
+    void main(){ vec3 p=mix(position,aWander,uScatter); p.x += sin(uTime*.52+aSeed)*.018*(1.0-uScatter); p.y += cos(uTime*.38+aSeed*1.7)*.025*(1.0-uScatter); vec4 mv=modelViewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*mv; float pulse=.77+.23*sin(uTime*1.15+aSeed); gl_PointSize=(aSize*(1.0+uScatter*.6)*uPixelRatio)*pulse*(15.0/-mv.z); vColor=aColor; vAlpha=(.68+.3*pulse)*(1.0-uScatter*.17); }`,
+  fragmentShader: `varying vec3 vColor; varying float vAlpha; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; float core=1.0-smoothstep(.035,.48,d); float halo=(1.0-smoothstep(.17,.5,d))*.22; gl_FragColor=vec4(vColor, (core+halo)*vAlpha); }`,
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
 });
 const particles = new THREE.Points(particleGeometry, particleMaterial);
@@ -146,7 +146,7 @@ for (let i = 0; i <= 420; i++) {
   ribbonPoints.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
 }
 const ribbonCurve = new THREE.CatmullRomCurve3(ribbonPoints);
-const ribbon = new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve, 380, .009, 5, false), new THREE.MeshBasicMaterial({ color: '#d9bc72', transparent: true, opacity: .46 }));
+const ribbon = new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve, 380, .007, 5, false), new THREE.MeshBasicMaterial({ color: '#d9bc72', transparent: true, opacity: .22 }));
 tree.add(ribbon);
 const ribbonBeadData = [];
 const beadGeo = new THREE.BufferGeometry();
@@ -164,7 +164,7 @@ for (let i = 0; i < (mobile ? 34 : 65); i++) {
 }
 beadGeo.setAttribute('position', new THREE.Float32BufferAttribute(beadPos, 3));
 beadGeo.setAttribute('color', new THREE.Float32BufferAttribute(beadCols, 3));
-const beadMaterial = new THREE.PointsMaterial({ size: mobile ? .043 : .05, map: glowTexture(), transparent: true, opacity: .88, vertexColors: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+const beadMaterial = new THREE.PointsMaterial({ size: mobile ? .105 : .13, map: glowTexture(), transparent: true, opacity: .9, vertexColors: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
 tree.add(new THREE.Points(beadGeo, beadMaterial));
 
 function glowTexture() {
@@ -183,7 +183,7 @@ const star = new THREE.Mesh(new THREE.ShapeGeometry(starShape), starMat);
 star.position.set(0, 2.12, .02);
 tree.add(star);
 const starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: '#ffe5a0', transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false }));
-starGlow.position.copy(star.position); starGlow.position.z -= .04; starGlow.scale.set(.94, .94, 1); tree.add(starGlow);
+starGlow.position.copy(star.position); starGlow.position.z -= .04; starGlow.scale.set(.58, .58, 1); tree.add(starGlow);
 const starHalo = new THREE.PointLight('#f0d18a', 1.5, 6, 2); starHalo.position.copy(star.position); starHalo.position.z += 1; tree.add(starHalo);
 
 let targetRotation = .14;
@@ -352,6 +352,7 @@ function hideLetter() {
   window.setTimeout(() => { backdrop.hidden = true; lastFocus?.focus(); }, reducedMotion ? 0 : 420);
 }
 $('letter-open').addEventListener('click', openLetter);
+$('letter-open-inline').addEventListener('click', openLetter);
 closeLetter.addEventListener('click', hideLetter);
 backdrop.addEventListener('click', (event) => { if (event.target === backdrop) hideLetter(); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !backdrop.hidden) hideLetter(); });
@@ -364,3 +365,4 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
 }
+
