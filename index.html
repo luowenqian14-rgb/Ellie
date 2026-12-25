@@ -9,11 +9,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261225-3" />
     <script type="importmap">
       { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
     </script>
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=20261225-3"></script>
   </head>
   <body>
     <canvas id="sky-canvas" aria-hidden="true"></canvas>
@@ -69,7 +69,7 @@
           <div class="gesture-note"><span class="tiny-spark">✧</span><span>Tap the tree or drag to turn it<br /><small>Send the stars wandering</small></span></div>
           <div class="gift-actions">
             <button class="present-button" id="letter-open" type="button" aria-label="Open the Christmas present and read Coco’s letter">
-              <span class="gift-box" aria-hidden="true"><span class="gift-bow"></span><span class="gift-lid"></span><span class="gift-body"></span><span class="gift-ribbon"></span></span>
+              <svg class="present-art" viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="box-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d47a58"/><stop offset="1" stop-color="#8f3e35"/></linearGradient><linearGradient id="box-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e6ab"/><stop offset="1" stop-color="#c5a45e"/></linearGradient></defs><ellipse cx="32" cy="53" rx="26" ry="4" fill="#e2c47d" opacity=".22"/><rect x="9" y="23" width="46" height="29" rx="3" fill="url(#box-red)" stroke="#f0d99c" stroke-width="1.2"/><rect x="6" y="17" width="52" height="9" rx="2" fill="#bd684f" stroke="#f0d99c" stroke-width="1.2"/><path d="M29 18h7v34h-7z" fill="url(#box-gold)"/><path d="M32 17C15 16 17 4 25 6c4 1 7 8 7 11 0-8 7-14 11-10 5 5-1 12-11 10z" fill="none" stroke="#f4df9b" stroke-width="3"/><circle cx="32.5" cy="17" r="3" fill="#f3df9e"/><path d="M12 32h12m16 0h12" stroke="#e6c77e" stroke-width="1" opacity=".55"/></svg>
               <span class="present-copy"><strong>A little gift for you</strong><small>Tap to open Coco’s letter</small></span><span class="present-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
