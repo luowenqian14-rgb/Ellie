@@ -207,13 +207,13 @@ resizeSnow();addEventListener('resize',resizeSnow,{passive:true});
 function drawSnow(t){requestAnimationFrame(drawSnow);ctx.clearRect(0,0,sw,sh);for(const f of flakes){ctx.globalAlpha=f.a;ctx.fillStyle='#f2eee2';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();if(!reduced){f.y+=f.v;f.x+=f.d+Math.sin(t/2100+f.p)*.09;if(f.y>sh+3){f.y=-4;f.x=Math.random()*sw;}}}ctx.globalAlpha=1;}
 requestAnimationFrame(drawSnow);
 
-/* Five discoveries, each followed by its matching photo card. */
+/* Four photo memories, then one final message before the tree lights up. */
 const lines=[
  'A little light, just for you.',
  'I’m glad our paths crossed.',
  'I hope today is gentle with you.',
  'You deserve a very good Christmas.',
- 'One last star. You do the honors.'
+ 'And the best part of this year might be meeting you.'
 ];
 let found=0,gameDone=false,litLayers=0,photoOpen=false;
 const starButtons=[...document.querySelectorAll('.star-target')];
@@ -237,17 +237,17 @@ function closePhoto(){
  photoOpen=false;
  photoOverlay.classList.remove('open');
  photoOverlay.setAttribute('aria-hidden','true');
- if(found===5){beginFinale();}
+ if(found===4){message.textContent='Find the fifth star.';}
  else{message.textContent='Find the next little star.';}
 }
 $('photo-dismiss').addEventListener('click',closePhoto);
-function beginFinale(){
+function beginFinale(finalMessage=''){
  if(gameDone)return;
  gameDone=true;litLayers=5;
  starButtons.forEach(b=>b.classList.add('collected'));
  crown.classList.remove('visible');
  stage.closest('.tree-screen').classList.add('fully-lit');
- message.textContent='';
+ message.textContent=finalMessage;
  progress.textContent='';
  goldFlakes=Array.from({length:105},()=>({x:Math.random()*W,y:-Math.random()*H*.8,r:1.2+Math.random()*2.8,v:.7+Math.random()*1.8,drift:(Math.random()-.5)*.8,a:.55+Math.random()*.4,phase:Math.random()*6.28}));
  setTimeout(()=>{letterButton.hidden=false;},1900);
@@ -261,7 +261,8 @@ function lightStar(button){
  fly.style.left=(rect.left+rect.width/2-12)+'px';fly.style.top=(rect.top+rect.height/2-12)+'px';document.body.appendChild(fly);
  requestAnimationFrame(()=>{fly.style.transform='translate('+(target.left+target.width/2-rect.left-rect.width/2)+'px,'+(target.top+target.height*(.26+index*.105)-rect.top-rect.height/2)+'px) scale(.25)';fly.style.opacity='0';});
  setTimeout(()=>fly.remove(),900);
- openPhoto(index);
+ if(index<4){openPhoto(index);}
+ else{beginFinale(lines[4]);}
 }
 starButtons.forEach(button=>button.addEventListener('click',()=>lightStar(button)));
 $('skip-game').addEventListener('click',()=>{
