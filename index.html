@@ -95,12 +95,12 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const screens=[$('cover'),$('tree-screen'),$('letter-screen')];
 function showScreen(target){screens.forEach(s=>{const on=s===target;s.classList.toggle('active',on);s.setAttribute('aria-hidden',String(!on));});}
 function birthdayOK(raw){
- const v=raw.trim().toLowerCase().replace(/,/g,' ').replace(/\\s+/g,' ');
- const n=v.match(/^(\\d{1,2})\\s*[/.\\-]\\s*(\\d{1,2})$/);
+ const v=raw.trim().toLowerCase().replace(/,/g,' ').replace(/\s+/g,' ');
+ const n=v.match(/^(\d{1,2})\s*[/.\\-]\s*(\d{1,2})$/);
  if(n)return Number(n[1])===9&&Number(n[2])===19;
- const m=v.match(/^(september|sept|sep|9)\\s+(\\d{1,2})(st|nd|rd|th)?$/);
+ const m=v.match(/^(september|sept|sep|9)\s+(\d{1,2})(st|nd|rd|th)?$/);
  if(m)return Number(m[2])===19;
- const d=v.match(/^(\\d{1,2})(st|nd|rd|th)?\\s+(september|sept|sep)$/);
+ const d=v.match(/^(\d{1,2})(st|nd|rd|th)?\s+(september|sept|sep)$/);
  return !!d&&Number(d[1])===19;
 }
 $('birthday-form').addEventListener('submit',e=>{
