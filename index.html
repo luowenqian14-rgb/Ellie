@@ -68,26 +68,17 @@
         <div class="lower-row">
           <div class="gesture-note"><span class="tiny-spark">✧</span><span>Tap the tree or drag to turn it<br /><small>Send the stars wandering</small></span></div>
           <div class="gift-actions">
-            <button class="letter-link" id="letter-open" type="button"><span class="letter-icon">✉</span><span>There’s a little note for you</span><span class="arrow">↗</span></button>
+            <button class="present-button" id="letter-open" type="button" aria-label="Open the Christmas present and read Coco’s letter">
+              <span class="gift-box" aria-hidden="true"><span class="gift-bow"></span><span class="gift-lid"></span><span class="gift-body"></span><span class="gift-ribbon"></span></span>
+              <span class="present-copy"><strong>A little gift for you</strong><small>Tap to open Coco’s letter</small></span><span class="present-arrow" aria-hidden="true">↗</span>
+            </button>
           </div>
           <div class="music-state" id="music-status" aria-live="polite">Sound is waiting whenever you are.</div>
         </div>
         <audio id="christmas-audio" src="./ellie-christmas-original.wav" preload="none" loop></audio>
         <div class="tree-floor" aria-hidden="true"></div>
       </section>
-      <section class="letter-preview" aria-labelledby="preview-title">
-        <article class="letter-preview-card">
-          <div class="letter-preview-top"><span>A NOTE FROM COCO</span><span>✦ &nbsp; FOR ELLIE</span></div>
-          <p class="letter-kicker">when you’re ready</p>
-          <h2 id="preview-title">Dear Ellie,</h2>
-          <p>I’m really happy that I got to know you.</p>
-          <p>I’m not exactly the best at coming up with surprises, and I can be a little silly sometimes. But making things is something I know how to do, so I made this Christmas tree especially for you. It’s one of a kind, and I hope it makes you smile.</p>
-          <p>This is the best surprise I could think of, made in the way I know best. I hope it brings a little extra warmth and magic to your Christmas.</p>
-          <p>Merry Christmas, Ellie. I’m really glad I met you.</p>
-          <p class="letter-preview-signoff">With love,<br /><span>Coco</span></p>
-          <button class="preview-open" id="letter-open-inline" type="button">Open the little card <span aria-hidden="true">↗</span></button>
-        </article>
-      </section>
+
     </main>
 
     <div class="letter-backdrop" id="letter-backdrop" hidden>
