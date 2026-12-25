@@ -94,20 +94,16 @@ body.gift-open .music{opacity:1;visibility:visible;transform:none;pointer-events
 }
 
 
-/* Photo-card interlude: a full, uncropped image; tap anywhere to return. */
-.photo-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:22px max(18px,env(safe-area-inset-right)) 22px max(18px,env(safe-area-inset-left));background:rgba(3,13,16,.82);backdrop-filter:blur(9px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s ease,visibility .42s}
-.photo-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
-.photo-dismiss{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
-.photo-card{display:flex;flex-direction:column;align-items:center;width:min(390px,88vw);max-height:88svh;padding:13px 13px 17px;background:#f4efe3;color:#26382f;box-shadow:0 24px 90px #0009;transform:translateY(16px) rotate(-1deg) scale(.97);transition:transform .48s cubic-bezier(.2,.8,.2,1)}
-.photo-overlay.open .photo-card{transform:translateY(0) rotate(-1deg) scale(1)}
-.photo-frame{display:grid;place-items:center;width:100%;height:min(58svh,570px);min-height:180px;overflow:hidden;background:#e8e4da}
-.photo-frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.photo-fallback{display:grid;place-items:center;width:100%;height:min(42svh,360px);padding:24px;background:#e9e5da;color:#536257;font:400 16px/1.6 var(--serif);text-align:center}
-.photo-fallback[hidden]{display:none}
-.photo-caption{display:block;width:100%;padding:17px 8px 3px;color:#33483a;font:500 22px/1.25 var(--serif);text-align:center}
-.photo-hint{margin-top:13px;color:#788176;font-size:8px;letter-spacing:.2em}
+/* Simple message card: no photos. */
+.message-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:rgba(3,13,16,.78);backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s}
+.message-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+.message-dismiss{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.message-card{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(360px,88vw);min-height:180px;padding:34px 28px;background:#f1ead9;color:#34443a;box-shadow:0 24px 90px #0009;transform:translateY(12px) scale(.97);transition:transform .4s ease}
+.message-overlay.open .message-card{transform:translateY(0) scale(1)}
+.message-text{margin:0;color:#33483a;font:500 25px/1.35 var(--serif);text-align:center}
+.message-hint{margin-top:22px;color:#788176;font-size:8px;letter-spacing:.2em}
 .tree-screen.fully-lit .tree-glow{opacity:1;filter:blur(8px);background:radial-gradient(circle,rgba(230,194,116,.23),rgba(45,110,75,.12) 38%,transparent 70%)}
-@media(max-height:600px){.photo-card{width:min(330px,82vw);padding:9px 9px 12px}.photo-frame{height:52svh;min-height:140px}.photo-caption{font-size:19px;padding-top:11px}}
+@media(max-height:600px){.message-card{width:min(330px,84vw);min-height:155px;padding:25px 22px}.message-text{font-size:22px}}
 </style>
 </head>
 <body>
@@ -148,13 +144,11 @@ body.gift-open .music{opacity:1;visibility:visible;transform:none;pointer-events
 <button class="letter-button" id="open-letter" type="button" hidden>Open my letter</button>
 </footer>
 </section>
-<div class="photo-overlay" id="photo-overlay" aria-hidden="true">
-  <button class="photo-dismiss" id="photo-dismiss" type="button" aria-label="Close photo card">
-    <span class="photo-card">
-      <span class="photo-frame"><img id="photo-image" alt="A Christmas memory" /></span>
-      <span class="photo-fallback" id="photo-fallback" hidden> This little memory is taking a moment to appear. </span>
-      <span class="photo-caption" id="photo-caption"></span>
-      <span class="photo-hint">TAP TO CONTINUE</span>
+<div class="message-overlay" id="message-overlay" aria-hidden="true">
+  <button class="message-dismiss" id="message-dismiss" type="button" aria-label="Close message">
+    <span class="message-card">
+      <span class="message-text" id="message-text"></span>
+      <span class="message-hint">TAP TO CONTINUE</span>
     </span>
   </button>
 </div>
@@ -207,7 +201,7 @@ resizeSnow();addEventListener('resize',resizeSnow,{passive:true});
 function drawSnow(t){requestAnimationFrame(drawSnow);ctx.clearRect(0,0,sw,sh);for(const f of flakes){ctx.globalAlpha=f.a;ctx.fillStyle='#f2eee2';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();if(!reduced){f.y+=f.v;f.x+=f.d+Math.sin(t/2100+f.p)*.09;if(f.y>sh+3){f.y=-4;f.x=Math.random()*sw;}}}ctx.globalAlpha=1;}
 requestAnimationFrame(drawSnow);
 
-/* Four photo memories, then one final message before the tree lights up. */
+/* Five little messages; the fifth lights up the whole tree. */
 const lines=[
  'A little light, just for you.',
  'I’m glad our paths crossed.',
@@ -215,32 +209,26 @@ const lines=[
  'You deserve a very good Christmas.',
  'And the best part of this year might be meeting you.'
 ];
-let found=0,gameDone=false,litLayers=0,photoOpen=false;
+let found=0,gameDone=false,litLayers=0,messageOpen=false;
 const starButtons=[...document.querySelectorAll('.star-target')];
 const stage=$('tree-stage'),message=$('game-message'),progress=$('game-progress'),crown=$('crown-star'),letterButton=$('open-letter');
-const photoOverlay=$('photo-overlay'),photoImage=$('photo-image'),photoFallback=$('photo-fallback'),photoCaption=$('photo-caption');
+const messageOverlay=$('message-overlay'),messageText=$('message-text');
 let goldFlakes=[];
 function setProgress(){progress.textContent=found+' / 5 stars';}
-function openPhoto(index){
- photoOpen=true;
- photoCaption.textContent=lines[index];
- photoFallback.hidden=true;
- photoImage.hidden=false;
- photoImage.onload=()=>{photoImage.hidden=false;photoFallback.hidden=true;};
- photoImage.onerror=()=>{photoImage.hidden=true;photoFallback.hidden=false;};
- photoImage.src='photo'+(index+1)+'.jpg';
- photoOverlay.classList.add('open');
- photoOverlay.setAttribute('aria-hidden','false');
+function openMessage(index){
+ messageOpen=true;
+ messageText.textContent=lines[index];
+ messageOverlay.classList.add('open');
+ messageOverlay.setAttribute('aria-hidden','false');
 }
-function closePhoto(){
- if(!photoOpen)return;
- photoOpen=false;
- photoOverlay.classList.remove('open');
- photoOverlay.setAttribute('aria-hidden','true');
- if(found===4){message.textContent='Find the fifth star.';}
- else{message.textContent='Find the next little star.';}
+function closeMessage(){
+ if(!messageOpen)return;
+ messageOpen=false;
+ messageOverlay.classList.remove('open');
+ messageOverlay.setAttribute('aria-hidden','true');
+ if(found<5)message.textContent='Find the next little star.';
 }
-$('photo-dismiss').addEventListener('click',closePhoto);
+$('message-dismiss').addEventListener('click',closeMessage);
 function beginFinale(finalMessage=''){
  if(gameDone)return;
  gameDone=true;litLayers=5;
@@ -253,7 +241,7 @@ function beginFinale(finalMessage=''){
  setTimeout(()=>{letterButton.hidden=false;},1900);
 }
 function lightStar(button){
- if(gameDone||photoOpen||button.classList.contains('collected'))return;
+ if(gameDone||messageOpen||button.classList.contains('collected'))return;
  const index=found;if(index>=5)return;
  found++;litLayers=found;button.classList.add('collected');setProgress();message.textContent='';
  const rect=button.getBoundingClientRect(),target=stage.getBoundingClientRect();
@@ -261,15 +249,15 @@ function lightStar(button){
  fly.style.left=(rect.left+rect.width/2-12)+'px';fly.style.top=(rect.top+rect.height/2-12)+'px';document.body.appendChild(fly);
  requestAnimationFrame(()=>{fly.style.transform='translate('+(target.left+target.width/2-rect.left-rect.width/2)+'px,'+(target.top+target.height*(.26+index*.105)-rect.top-rect.height/2)+'px) scale(.25)';fly.style.opacity='0';});
  setTimeout(()=>fly.remove(),900);
- if(index<4){openPhoto(index);}
+ if(index<4){openMessage(index);}
  else{beginFinale(lines[4]);}
 }
 starButtons.forEach(button=>button.addEventListener('click',()=>lightStar(button)));
 $('skip-game').addEventListener('click',()=>{
- if(gameDone||photoOpen)return;
- found=5;litLayers=5;setProgress();message.textContent='';
+ if(gameDone||messageOpen)return;
+ found=5;litLayers=5;setProgress();
  starButtons.forEach(b=>b.classList.add('collected'));
- beginFinale();
+ beginFinale(lines[4]);
 });
 /* The supplied ellie-tree.html 2D canvas tree, preserving its rotation and tap-spark interaction. */
 const canvas=$('tree'),x=canvas.getContext('2d'),R=Math.random,TAU=Math.PI*2;
