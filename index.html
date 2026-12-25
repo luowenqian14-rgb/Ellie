@@ -63,7 +63,7 @@ body.gift-open .music{opacity:1;visibility:visible;transform:none;pointer-events
 #tree{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:none;cursor:grab;outline:0}
 #star-targets{position:absolute;inset:0;pointer-events:none}
 .star-target{position:absolute;z-index:4;width:38px;height:38px;padding:0;border:1px solid #f0d99c44;border-radius:50%;background:radial-gradient(circle,#f3dca766,#b68a3a12 70%);color:#f4dfaa;font-size:24px;line-height:1;text-shadow:0 0 12px #f4d28a,0 0 24px #d4a85b;box-shadow:0 0 18px #e6c17b22;cursor:pointer;pointer-events:auto;animation:star-breathe 3.8s ease-in-out infinite}
-.star-target:nth-child(1){left:5%;top:23%}.star-target:nth-child(2){right:5%;top:32%}.star-target:nth-child(3){left:5%;top:49%}.star-target:nth-child(4){right:5%;top:60%}.star-target:nth-child(5){left:5%;top:74%}
+.star-target:nth-child(1){left:8%;top:8%}.star-target:nth-child(2){right:8%;top:18%}.star-target:nth-child(3){left:28%;top:28%}.star-target:nth-child(4){right:28%;top:38%}.star-target:nth-child(5){left:50%;top:44%;transform:translateX(-50%)}
 .star-target:focus-visible,#crown-star:focus-visible,.skip-button:focus-visible,.letter-button:focus-visible{outline:2px solid #f5dfad;outline-offset:3px}
 .star-target.collected{opacity:0;pointer-events:none;transform:scale(.3);transition:opacity .2s,transform .2s}
 .flying-star{position:fixed;z-index:20;left:0;top:0;color:#ffe8b1;font-size:25px;line-height:1;text-shadow:0 0 12px #ffdf9a,0 0 25px #e8b85d;pointer-events:none;transition:transform .82s cubic-bezier(.2,.8,.2,1),opacity .82s}
@@ -213,7 +213,7 @@ function placeCrown(){if(gameDone)return;finishGame();}
 let drag=null;
 crown.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};crown.setPointerCapture(e.pointerId);crown.classList.add('dragging');});
 crown.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){const r=stage.getBoundingClientRect();crown.style.left=(e.clientX-r.left)+'px';crown.style.top=(e.clientY-r.top)+'px';crown.style.transform='translate(-50%,-50%)';}});
-crown.addEventListener('pointerup',e=>{if(!drag)return;const r=stage.getBoundingClientRect(),nearTop=e.clientX>r.left+r.width*.34&&e.clientX<r.left+r.width*.66&&e.clientY<r.top+r.height*.38;const wasTap=!drag.moved;drag=null;crown.classList.remove('dragging');if(nearTop||wasTap)placeCrown();else{crown.style.left='50%';crown.style.top='5%';crown.style.transform='translateX(-50%)';}});
+crown.addEventListener('pointerup',e=>{if(!drag)return;const r=stage.getBoundingClientRect(),nearTop=e.clientX>r.left+r.width*.34&&e.clientX<r.left+r.width*.66&&e.clientY<r.top+r.height*.60;const wasTap=!drag.moved;drag=null;crown.classList.remove('dragging');if(nearTop||wasTap)placeCrown();else{crown.style.left='50%';crown.style.top='5%';crown.style.transform='translateX(-50%)';}});
 crown.addEventListener('pointercancel',()=>{drag=null;crown.classList.remove('dragging');crown.style.left='50%';crown.style.top='5%';crown.style.transform='translateX(-50%)';});
 crown.addEventListener('click',placeCrown);
 
