@@ -52,6 +52,48 @@ body.gift-open .music{opacity:1;visibility:visible;transform:none;pointer-events
 @media(max-height:650px) and (min-width:601px){.cover-card{padding-top:28px;padding-bottom:28px}form{margin-top:24px}.paper{padding-top:30px;padding-bottom:30px}.letter-copy p{margin-bottom:12px;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Light up the tree interaction */
+.tree-screen{display:block;padding:0;isolation:isolate}
+.tree-glow{top:52%;width:min(86vw,650px);height:min(86vw,650px)}
+.game-top{position:absolute;z-index:7;top:max(13px,calc(env(safe-area-inset-top) + 8px));left:18px;right:18px;min-height:68px;text-align:center;pointer-events:none}
+.game-title{margin:0;color:#e8d4a7;font:500 19px/1.1 var(--serif);letter-spacing:.04em}
+.game-message{max-width:290px;min-height:18px;margin:7px auto 0;color:#e9e3d4;font:400 11px/1.45 var(--sans);letter-spacing:.025em;opacity:.92}
+.skip-button{position:absolute;top:0;right:0;height:29px;padding:0 11px;border:1px solid #d8c49355;border-radius:16px;background:#102725c9;color:#d9d0bc;font-size:10px;letter-spacing:.05em;pointer-events:auto;cursor:pointer}
+#tree-stage{position:absolute;inset:91px 0 75px;overflow:visible;touch-action:pan-y}
+#tree{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;outline:0}
+#star-targets{position:absolute;inset:0;pointer-events:none}
+.star-target{position:absolute;z-index:4;width:38px;height:38px;padding:0;border:1px solid #f0d99c44;border-radius:50%;background:radial-gradient(circle,#f3dca766,#b68a3a12 70%);color:#f4dfaa;font-size:24px;line-height:1;text-shadow:0 0 12px #f4d28a,0 0 24px #d4a85b;box-shadow:0 0 18px #e6c17b22;cursor:pointer;pointer-events:auto;animation:star-breathe 3.8s ease-in-out infinite}
+.star-target:nth-child(1){left:5%;top:23%}.star-target:nth-child(2){right:5%;top:32%}.star-target:nth-child(3){left:5%;top:49%}.star-target:nth-child(4){right:5%;top:60%}.star-target:nth-child(5){left:5%;top:74%}
+.star-target:focus-visible,#crown-star:focus-visible,.skip-button:focus-visible,.letter-button:focus-visible{outline:2px solid #f5dfad;outline-offset:3px}
+.star-target.collected{opacity:0;pointer-events:none;transform:scale(.3);transition:opacity .2s,transform .2s}
+.flying-star{position:fixed;z-index:20;left:0;top:0;color:#ffe8b1;font-size:25px;line-height:1;text-shadow:0 0 12px #ffdf9a,0 0 25px #e8b85d;pointer-events:none;transition:transform .82s cubic-bezier(.2,.8,.2,1),opacity .82s}
+#crown-star{display:none;position:absolute;z-index:5;left:50%;top:5%;width:58px;height:58px;padding:0;transform:translateX(-50%);border:1px solid #f0dba977;border-radius:50%;background:radial-gradient(circle,#f5e8bd66,#c59b4b22 70%);color:#fff0c7;font-size:40px;line-height:1;text-shadow:0 0 12px #fff0c7,0 0 30px #eac16e;box-shadow:0 0 26px #eac16e55;cursor:grab;touch-action:none;animation:crown-pulse 2.4s ease-in-out infinite}
+#crown-star.visible{display:block}
+#crown-star.dragging{cursor:grabbing;animation:none}
+.game-bottom{position:absolute;z-index:7;left:0;right:0;bottom:max(12px,calc(env(safe-area-inset-bottom) + 7px));display:flex;align-items:center;justify-content:center;min-height:42px;pointer-events:none}
+#game-progress{margin:0;color:#c9c0aa;font-size:10px;letter-spacing:.13em}
+.letter-button{position:static;height:38px;min-width:0;padding:0 19px;border:1px solid #e6cf9eaa;border-radius:20px;background:#d9c18e;color:#132521;font-size:12px;letter-spacing:.04em;pointer-events:auto;box-shadow:0 5px 22px #0003}
+.letter-button[hidden]{display:none}
+.fully-lit .game-bottom{justify-content:center}
+@keyframes star-breathe{0%,100%{opacity:.72;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes crown-pulse{0%,100%{filter:brightness(.92);box-shadow:0 0 18px #eac16e33}50%{filter:brightness(1.2);box-shadow:0 0 34px #eac16e88}}
+@media(max-width:600px){
+ .game-top{left:13px;right:13px;top:max(10px,calc(env(safe-area-inset-top) + 6px))}
+ .game-title{font-size:18px}.game-message{font-size:10px;margin-top:6px}
+ #tree-stage{inset:84px 0 69px}
+ .star-target{width:36px;height:36px;font-size:22px}
+ .skip-button{height:27px;padding:0 9px;font-size:9px}
+ #crown-star{width:54px;height:54px;font-size:37px}
+ .game-bottom{bottom:max(9px,calc(env(safe-area-inset-bottom) + 5px))}
+}
+@media(max-height:620px){
+ .game-top{top:max(7px,env(safe-area-inset-top));min-height:55px}
+ #tree-stage{inset:67px 0 61px}
+ .game-title{font-size:16px}.game-message{margin-top:3px}
+ .star-target{width:32px;height:32px}
+}
+
 </style>
 </head>
 <body>
@@ -71,8 +113,26 @@ body.gift-open .music{opacity:1;visibility:visible;transform:none;pointer-events
 </section>
 <section class="screen tree-screen" id="tree-screen" aria-label="Christmas tree" aria-hidden="true">
 <div class="tree-glow" aria-hidden="true"></div>
-<canvas id="tree" aria-label="A softly glowing Christmas tree. Touch it to make the lights shimmer."></canvas>
-<button class="letter-button" id="open-letter" type="button">Open my letter</button>
+<header class="game-top">
+<p class="game-title">Light up the tree</p>
+<p class="game-message" id="game-message" aria-live="polite">Find the little stars around the tree.</p>
+<button class="skip-button" id="skip-game" type="button">Skip</button>
+</header>
+<div id="tree-stage">
+<canvas id="tree" aria-label="A layered evergreen Christmas tree decorated with warm lights."></canvas>
+<div id="star-targets" aria-label="Hidden stars">
+<button class="star-target" type="button" aria-label="A little hidden star" data-star="0">✦</button>
+<button class="star-target" type="button" aria-label="A little hidden star" data-star="1">✦</button>
+<button class="star-target" type="button" aria-label="A little hidden star" data-star="2">✦</button>
+<button class="star-target" type="button" aria-label="A little hidden star" data-star="3">✦</button>
+<button class="star-target" type="button" aria-label="A little hidden star" data-star="4">✦</button>
+</div>
+<button id="crown-star" type="button" aria-label="Place the final star on top of the tree">★</button>
+</div>
+<footer class="game-bottom">
+<p id="game-progress">0 / 5 stars</p>
+<button class="letter-button" id="open-letter" type="button" hidden>Open my letter</button>
+</footer>
 </section>
 <section class="screen letter-screen" id="letter-screen" aria-label="A letter for Ellie" aria-hidden="true">
 <button class="back-button" id="close-letter" type="button" aria-label="Close letter and return to the Christmas tree">Close ✕</button>
@@ -113,33 +173,91 @@ $('birthday-form').addEventListener('submit',e=>{
  if(!birthdayOK(field.value)){$('birthday-error').textContent='That date doesn’t seem right. Try again.';field.focus();return;}
  $('birthday-error').textContent='';document.body.classList.add('gift-open');showScreen($('tree-screen'));startMusic();
 });
+$('open-letter').addEventListener('click',()=>showScreen($('letter-screen')));
+$('close-letter').addEventListener('click',()=>showScreen($('tree-screen')));
+
+/* Snow stays subtle and never intercepts touches. */
 const snow=$('snow'),ctx=snow.getContext('2d');let sw=0,sh=0,flakes=[];
-function resizeSnow(){const d=Math.min(devicePixelRatio||1,1.5);sw=innerWidth;sh=innerHeight;snow.width=sw*d;snow.height=sh*d;snow.style.width=sw+'px';snow.style.height=sh+'px';ctx.setTransform(d,0,0,d,0,0);flakes=Array.from({length:sw<650?28:52},()=>({x:Math.random()*sw,y:Math.random()*sh,r:.45+Math.random()*1.25,v:.12+Math.random()*.28,d:(Math.random()-.5)*.18,a:.12+Math.random()*.28,p:Math.random()*6.28}));}
+function resizeSnow(){const d=Math.min(devicePixelRatio||1,1.5);sw=innerWidth;sh=innerHeight;snow.width=sw*d;snow.height=sh*d;snow.style.width=sw+'px';snow.style.height=sh+'px';ctx.setTransform(d,0,0,d,0,0);flakes=Array.from({length:sw<650?25:44},()=>({x:Math.random()*sw,y:Math.random()*sh,r:.45+Math.random()*.95,v:.1+Math.random()*.22,d:(Math.random()-.5)*.13,a:.1+Math.random()*.2,p:Math.random()*6.28}));}
 resizeSnow();addEventListener('resize',resizeSnow,{passive:true});
-function drawSnow(t){requestAnimationFrame(drawSnow);ctx.clearRect(0,0,sw,sh);for(const f of flakes){ctx.globalAlpha=f.a;ctx.fillStyle='#f2eee2';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();if(!reduced){f.y+=f.v;f.x+=f.d+Math.sin(t/1800+f.p)*.12;if(f.y>sh+3){f.y=-4;f.x=Math.random()*sw;}if(f.x< -4)f.x=sw+4;if(f.x>sw+4)f.x=-4;}}ctx.globalAlpha=1;}
+function drawSnow(t){requestAnimationFrame(drawSnow);ctx.clearRect(0,0,sw,sh);for(const f of flakes){ctx.globalAlpha=f.a;ctx.fillStyle='#f2eee2';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();if(!reduced){f.y+=f.v;f.x+=f.d+Math.sin(t/2100+f.p)*.09;if(f.y>sh+3){f.y=-4;f.x=Math.random()*sw;}}}ctx.globalAlpha=1;}
 requestAnimationFrame(drawSnow);
-const canvas=$('tree'),renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<650?1.25:1.55));renderer.setClearColor(0,0);
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,80);camera.position.z=innerWidth<650?10.9:10.1;
-const tree=new THREE.Group();tree.position.y=-.16;tree.scale.setScalar(innerWidth<650?.88:1);scene.add(tree);
-const count=innerWidth<650?3000:5600,pos=new Float32Array(count*3),col=new Float32Array(count*3),sizes=new Float32Array(count),seed=new Float32Array(count);
-const palette=['#286c50','#347c57','#4b9161','#6ca36c','#d2b979','#e7d49d'];
-for(let i=0;i<count;i++){const h=Math.pow(Math.random(),.82),y=-2.35+h*4.45,r=((1-h)*1.72+.045)*(.25+Math.sqrt(Math.random())*.78),a=Math.random()*Math.PI*2,j=i*3;pos[j]=Math.cos(a)*r;pos[j+1]=y;pos[j+2]=Math.sin(a)*r*.62;const c=new THREE.Color(palette[Math.random()<.84?Math.floor(Math.random()*4):4+Math.floor(Math.random()*2)]);col[j]=c.r;col[j+1]=c.g;col[j+2]=c.b;sizes[i]=.75+Math.random()*1.4;seed[i]=Math.random()*6.28;}
-const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('aColor',new THREE.BufferAttribute(col,3));geo.setAttribute('aSize',new THREE.BufferAttribute(sizes,1));geo.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
-const mat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uTouch:{value:0},uPixelRatio:{value:renderer.getPixelRatio()}},vertexShader:'uniform float uTime;uniform float uTouch;uniform float uPixelRatio;attribute vec3 aColor;attribute float aSize;attribute float aSeed;varying vec3 vColor;varying float vAlpha;void main(){vec3 p=position;p.x+=sin(uTime*.36+aSeed)*.018;p.y+=cos(uTime*.31+aSeed*1.4)*.025;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float pulse=.76+.24*sin(uTime*.92+aSeed);gl_PointSize=aSize*uPixelRatio*pulse*(1.+uTouch*.48)*(17./-mv.z);vColor=aColor;vAlpha=.68+.27*pulse;}',fragmentShader:'varying vec3 vColor;varying float vAlpha;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float core=1.-smoothstep(.05,.48,d);float halo=(1.-smoothstep(.16,.5,d))*.2;gl_FragColor=vec4(vColor,(core+halo)*vAlpha);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
-tree.add(new THREE.Points(geo,mat));
-const pts=[];for(let i=0;i<=360;i++){const t=i/360,y=-2.22+t*4.12,r=(1-t)*1.7+.055,a=t*Math.PI*2*4.15-.55;pts.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r*.62));}
-const curve=new THREE.CatmullRomCurve3(pts);tree.add(new THREE.Mesh(new THREE.TubeGeometry(curve,320,.006,5,false),new THREE.MeshBasicMaterial({color:'#d8bc7d',transparent:true,opacity:.24})));
-const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;const gx=glowCanvas.getContext('2d'),gr=gx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,249,221,1)');gr.addColorStop(.15,'rgba(246,218,156,.82)');gr.addColorStop(.42,'rgba(225,184,111,.22)');gr.addColorStop(1,'rgba(225,184,111,0)');gx.fillStyle=gr;gx.fillRect(0,0,64,64);const tex=new THREE.CanvasTexture(glowCanvas);
-const bp=[],bc=[];const beads=innerWidth<650?34:52;for(let i=0;i<beads;i++){const t=i/beads,y=-2.22+t*4.12,r=(1-t)*1.7+.055,a=t*Math.PI*2*4.15-.55;bp.push(Math.cos(a)*r,y,Math.sin(a)*r*.62);const c=new THREE.Color(i%5===0?'#f5e1ad':'#cda96c');bc.push(c.r,c.g,c.b);}
-const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(bp,3));bg.setAttribute('color',new THREE.Float32BufferAttribute(bc,3));tree.add(new THREE.Points(bg,new THREE.PointsMaterial({size:innerWidth<650?.115:.135,map:tex,transparent:true,opacity:.86,vertexColors:true,depthWrite:false,blending:THREE.AdditiveBlending})));
-const shape=new THREE.Shape();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?.13:.3,x=Math.cos(a)*r,y=Math.sin(a)*r;if(!i)shape.moveTo(x,y);else shape.lineTo(x,y);}shape.closePath();
-const star=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshBasicMaterial({color:'#f6e5b4'}));star.position.set(0,2.18,.04);tree.add(star);
-const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:'#f3dba4',transparent:true,opacity:.72,blending:THREE.AdditiveBlending,depthWrite:false}));halo.position.copy(star.position);halo.scale.set(.72,.72,1);tree.add(halo);
-let touch=0,target=0,timer=0;canvas.addEventListener('pointerdown',()=>{target=1;clearTimeout(timer);timer=setTimeout(()=>target=0,900);},{passive:true});
-function resizeTree(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.position.z=r.width<650?10.9:10.1;camera.updateProjectionMatrix();}
-new ResizeObserver(resizeTree).observe(canvas);addEventListener('resize',resizeTree,{passive:true});resizeTree();
-const clock=new THREE.Clock();function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();mat.uniforms.uTime.value=reduced?0:t;touch+=(target-touch)*(reduced?.2:.045);mat.uniforms.uTouch.value=touch;tree.rotation.y=reduced?0:Math.sin(t*.12)*.035;star.rotation.z=reduced?0:Math.sin(t*.42)*.055;halo.material.opacity=.62+(reduced?0:Math.sin(t*.8)*.1)+touch*.22;renderer.render(scene,camera);}render();
+
+/* Five gentle discoveries, then one final star for the treetop. */
+const lines=[
+ 'A little light, just for you.',
+ 'I’m glad our paths crossed.',
+ 'I hope today is gentle with you.',
+ 'You deserve a very good Christmas.',
+ 'One last star. You do the honors.'
+];
+let found=0,gameDone=false,litLayers=0;
+const starButtons=[...document.querySelectorAll('.star-target')];
+const stage=$('tree-stage'),message=$('game-message'),progress=$('game-progress'),crown=$('crown-star'),letterButton=$('open-letter');
+function setProgress(){progress.textContent=found+' / 5 stars';}
+function finishGame(){
+ if(gameDone)return;gameDone=true;litLayers=5;starButtons.forEach(b=>b.classList.add('collected'));crown.classList.remove('visible');stage.closest('.tree-screen').classList.add('fully-lit');message.textContent='';progress.textContent='';letterButton.hidden=false;
+}
+function lightStar(button){
+ if(gameDone||button.classList.contains('collected'))return;
+ const index=found;if(index>=5)return;
+ found++;litLayers=found;button.classList.add('collected');setProgress();message.textContent=lines[index];
+ const rect=button.getBoundingClientRect(),target=stage.getBoundingClientRect();
+ const fly=document.createElement('span');fly.className='flying-star';fly.textContent='✦';fly.style.left=(rect.left+rect.width/2-12)+'px';fly.style.top=(rect.top+rect.height/2-12)+'px';document.body.appendChild(fly);
+ requestAnimationFrame(()=>{fly.style.transform='translate('+(target.left+target.width/2-rect.left-rect.width/2)+'px,'+(target.top+target.height*(.26+index*.105)-rect.top-rect.height/2)+'px) scale(.25)';fly.style.opacity='0';});
+ setTimeout(()=>fly.remove(),900);
+ if(found===5){crown.classList.add('visible');crown.focus({preventScroll:true});}
+}
+starButtons.forEach(button=>button.addEventListener('click',()=>lightStar(button)));
+$('skip-game').addEventListener('click',()=>{found=5;setProgress();message.textContent='';finishGame();});
+function placeCrown(){if(gameDone)return;finishGame();}
+let drag=null;
+crown.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};crown.setPointerCapture(e.pointerId);crown.classList.add('dragging');});
+crown.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){const r=stage.getBoundingClientRect();crown.style.left=(e.clientX-r.left)+'px';crown.style.top=(e.clientY-r.top)+'px';crown.style.transform='translate(-50%,-50%)';}});
+crown.addEventListener('pointerup',e=>{if(!drag)return;const r=stage.getBoundingClientRect(),nearTop=e.clientX>r.left+r.width*.34&&e.clientX<r.left+r.width*.66&&e.clientY<r.top+r.height*.38;const wasTap=!drag.moved;drag=null;crown.classList.remove('dragging');if(nearTop||wasTap)placeCrown();else{crown.style.left='50%';crown.style.top='5%';crown.style.transform='translateX(-50%)';}});
+crown.addEventListener('pointercancel',()=>{drag=null;crown.classList.remove('dragging');crown.style.left='50%';crown.style.top='5%';crown.style.transform='translateX(-50%)';});
+crown.addEventListener('click',placeCrown);
+
+/* A fuller evergreen: layered boughs, restrained ornaments and warm lights. */
+const canvas=$('tree');let renderer=null,tree=null,lightRows=[],treeStar=null,treeHalo=null,clock=null;
+try{
+ renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<650?1.15:1.45));renderer.setClearColor(0,0);
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(0,.15,10.6);
+ tree=new THREE.Group();tree.position.y=-.12;scene.add(tree);
+ const green=['#164d39','#1c5b40','#226547','#2b704b','#347a50'];
+ const tiers=[{y:-1.35,r:1.62,h:2.55},{y:-.82,r:1.43,h:2.28},{y:-.28,r:1.22,h:2.0},{y:.24,r:1.0,h:1.7},{y:.72,r:.76,h:1.42},{y:1.12,r:.52,h:1.08}];
+ tiers.forEach((t,i)=>{
+  const g=new THREE.Group();g.position.y=t.y;tree.add(g);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(t.r,t.h,11,2),new THREE.MeshBasicMaterial({color:green[i%green.length]}));cone.position.y=t.h*.34;g.add(cone);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(t.r*.72,.018,5,48),new THREE.MeshBasicMaterial({color:'#6e9a69',transparent:true,opacity:.18}));rim.rotation.x=Math.PI/2;rim.position.y=-t.h*.18;g.add(rim);
+ });
+ /* Fine needle texture keeps the silhouette soft rather than plastic. */
+ const needles=[],needleColors=[];
+ for(let i=0;i<3300;i++){const u=Math.random(),y=-2.2+u*4.35,r=(1-u)*1.5+.08,angle=Math.random()*Math.PI*2,rad=r*(.45+Math.random()*.58);needles.push(Math.cos(angle)*rad,y,Math.sin(angle)*rad*.58);const c=new THREE.Color(green[Math.floor(Math.random()*green.length)]);needleColors.push(c.r,c.g,c.b);}
+ const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(needles,3));ng.setAttribute('color',new THREE.Float32BufferAttribute(needleColors,3));
+ tree.add(new THREE.Points(ng,new THREE.PointsMaterial({size:innerWidth<650?.027:.034,vertexColors:true,transparent:true,opacity:.72,depthWrite:false})));
+ /* Spiral strands of warm pin lights. */
+ for(let row=0;row<5;row++){
+  const group=new THREE.Group();tree.add(group);lightRows.push(group);
+  const bulbs=[];for(let i=0;i<13;i++){const u=(row*13+i)/65,y=-2.05+u*4.0,r=(1-u)*1.48+.08,a=u*Math.PI*2*4.1;const bulb=new THREE.Mesh(new THREE.SphereGeometry(.027,8,8),new THREE.MeshBasicMaterial({color:'#f4d99a',transparent:true,opacity:.18}));bulb.position.set(Math.cos(a)*r,y,Math.sin(a)*r*.58+.035);group.add(bulb);bulbs.push(bulb);}
+  group.userData.bulbs=bulbs;
+ }
+ /* A few small red and champagne ornaments, spaced well apart. */
+ for(let i=0;i<13;i++){const u=(i+.5)/13,y=-1.85+u*3.65,r=(1-u)*1.43+.08,a=i*2.399;const red=i%4===0;const ball=new THREE.Mesh(new THREE.SphereGeometry(red?.055:.048,12,10),new THREE.MeshBasicMaterial({color:red?'#9c3d36':'#d9c18c'}));ball.position.set(Math.cos(a)*r,y,Math.sin(a)*r*.58+.05);tree.add(ball);}
+ const spiralPoints=[];for(let i=0;i<=300;i++){const u=i/300,y=-2.08+u*4.0,r=(1-u)*1.49+.08,a=u*Math.PI*2*4.1;spiralPoints.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r*.58));}
+ tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiralPoints),300,.009,5,false),new THREE.MeshBasicMaterial({color:'#c8a86d',transparent:true,opacity:.38})));
+ const shape=new THREE.Shape();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?.13:.3,x=Math.cos(a)*r,y=Math.sin(a)*r;if(!i)shape.moveTo(x,y);else shape.lineTo(x,y);}shape.closePath();
+ treeStar=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshBasicMaterial({color:'#f5e2b2'}));treeStar.position.set(0,2.18,.06);tree.add(treeStar);
+ const glow=document.createElement('canvas');glow.width=glow.height=64;const gx=glow.getContext('2d'),gr=gx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,249,221,1)');gr.addColorStop(.2,'rgba(246,218,156,.7)');gr.addColorStop(1,'rgba(225,184,111,0)');gx.fillStyle=gr;gx.fillRect(0,0,64,64);const tex=new THREE.CanvasTexture(glow);
+ treeHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:'#f3dba4',transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));treeHalo.position.copy(treeStar.position);treeHalo.scale.set(.65,.65,1);tree.add(treeHalo);
+ function resizeTree(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.position.z=innerWidth<650?10.9:10.1;camera.updateProjectionMatrix();}
+ new ResizeObserver(resizeTree).observe(canvas);addEventListener('resize',resizeTree,{passive:true});resizeTree();
+ clock=new THREE.Clock();
+ function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();tree.rotation.y=reduced?0:Math.sin(t*.12)*.018;tree.rotation.z=reduced?0:Math.sin(t*.2)*.004;lightRows.forEach((row,i)=>row.userData.bulbs.forEach(b=>{b.material.opacity=i<litLayers?.88:.2;}));if(treeStar)treeStar.rotation.z=reduced?0:Math.sin(t*.45)*.035;if(treeHalo)treeHalo.material.opacity=.52+(reduced?0:Math.sin(t*.7)*.07)+litLayers*.055;renderer.render(scene,camera);}
+ render();
+}catch(err){console.warn('3D tree renderer unavailable:',err);message.textContent='A little Christmas light, just for you.';}
+/* Keep the official YouTube player alive while the screens change. */
 let player=null,ready=false,started=false,fallbackTimer=0;
 window.onYouTubeIframeAPIReady=function(){player=new YT.Player('yt-player',{videoId:'E8gmARGvPlI',playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,modestbranding:1,origin:location.origin},events:{onReady:function(){ready=true;if(started)playMusic();},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING){$('music-play').classList.add('hidden');clearTimeout(fallbackTimer);}else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){$('music-play').classList.remove('hidden');}},onError:function(){$('music-play').classList.remove('hidden');}}});};
 function playMusic(){if(!ready||!player){$('music-play').classList.remove('hidden');return;}try{player.playVideo();clearTimeout(fallbackTimer);fallbackTimer=setTimeout(()=>{let playing=false;try{playing=player.getPlayerState()===YT.PlayerState.PLAYING;}catch(e){}if(!playing)$('music-play').classList.remove('hidden');},1700);}catch(e){$('music-play').classList.remove('hidden');}}
