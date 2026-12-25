@@ -92,7 +92,7 @@ tree.position.y = -.62;
 scene.add(tree);
 const clock = new THREE.Clock();
 const mobile = matchMedia('(max-width: 680px)').matches;
-const pointCount = mobile ? 2350 : 5200;
+const pointCount = mobile ? 4200 : 8600;
 const pointPositions = new Float32Array(pointCount * 3);
 const wanderPositions = new Float32Array(pointCount * 3);
 const pointColors = new Float32Array(pointCount * 3);
@@ -129,7 +129,7 @@ particleGeometry.setAttribute('aSeed', new THREE.BufferAttribute(pointSeeds, 1))
 const particleMaterial = new THREE.ShaderMaterial({
   uniforms: { uTime: { value: 0 }, uScatter: { value: 0 }, uPixelRatio: { value: renderer.getPixelRatio() } },
   vertexShader: `uniform float uTime; uniform float uScatter; uniform float uPixelRatio; attribute vec3 aWander; attribute vec3 aColor; attribute float aSize; attribute float aSeed; varying vec3 vColor; varying float vAlpha;
-    void main(){ vec3 p=mix(position,aWander,uScatter); p.x += sin(uTime*.52+aSeed)*.018*(1.0-uScatter); p.y += cos(uTime*.38+aSeed*1.7)*.025*(1.0-uScatter); vec4 mv=modelViewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*mv; float pulse=.77+.23*sin(uTime*1.15+aSeed); gl_PointSize=(aSize*(1.0+uScatter*.6)*uPixelRatio)*pulse*(15.0/-mv.z); vColor=aColor; vAlpha=(.68+.3*pulse)*(1.0-uScatter*.17); }`,
+    void main(){ vec3 p=mix(position,aWander,uScatter); p.x += sin(uTime*.52+aSeed)*.052*(1.0-uScatter); p.y += cos(uTime*.38+aSeed*1.7)*.065*(1.0-uScatter); vec4 mv=modelViewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*mv; float pulse=.61+.39*sin(uTime*1.45+aSeed); gl_PointSize=(aSize*(1.0+uScatter*.6)*uPixelRatio)*pulse*(15.0/-mv.z); vColor=aColor; vAlpha=(.68+.3*pulse)*(1.0-uScatter*.17); }`,
   fragmentShader: `varying vec3 vColor; varying float vAlpha; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; float core=1.0-smoothstep(.035,.48,d); float halo=(1.0-smoothstep(.17,.5,d))*.22; gl_FragColor=vec4(vColor, (core+halo)*vAlpha); }`,
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
 });
@@ -211,7 +211,7 @@ new ResizeObserver(resizeTree).observe(treeCanvas);
 addEventListener('resize', resizeTree, { passive: true });
 treeCanvas.addEventListener('pointerdown', (event) => { if ($('gift').classList.contains('quiet-view')) return; drag = { x: event.clientX, y: event.clientY, rotation: targetRotation }; treeCanvas.setPointerCapture(event.pointerId); });
 treeCanvas.addEventListener('pointermove', (event) => { if (!drag) return; targetRotation = drag.rotation + (event.clientX - drag.x) * .006; tree.rotation.x = THREE.MathUtils.clamp((event.clientY - drag.y) * .002, -.22, .22); });
-treeCanvas.addEventListener('pointerup', () => { drag = null; });
+treeCanvas.addEventListener('pointerup', (event) => { if (!drag) return; const moved = Math.hypot(event.clientX - drag.x, event.clientY - drag.y); drag = null; if (moved < 8) { sparkleUntil = performance.now() + 1500; scatterTree(scatterTarget < .5, 1500); } });
 treeCanvas.addEventListener('pointercancel', () => { drag = null; });
 treeCanvas.addEventListener('dblclick', () => { sparkleUntil = performance.now() + 1800; scatterTree(true, 1800); });
 $('quiet-toggle').addEventListener('click', () => {
@@ -226,7 +226,7 @@ function render(now = 0) {
   particleMaterial.uniforms.uTime.value = reducedMotion ? 0 : elapsed;
   scatterValue += (scatterTarget - scatterValue) * (reducedMotion ? 1 : .022);
   particleMaterial.uniforms.uScatter.value = scatterValue;
-  if (!drag) { targetRotation += reducedMotion ? 0 : .00018; rotationY += (targetRotation - rotationY) * .035; }
+  if (!drag) { targetRotation += reducedMotion ? 0 : .00042; rotationY += (targetRotation - rotationY) * .035; }
   tree.rotation.y = rotationY;
   star.rotation.z = Math.sin(elapsed * .45) * .08;
   starGlow.material.opacity = .68 + Math.sin(elapsed * 1.3) * .14;
