@@ -257,7 +257,7 @@ for(let i=0;i<700;i++){const h=R();add(h,(1-h)*.45*R(),R()*TAU,green,7+R()*6,0);
 /* Warm spiral lights and restrained ornaments. */
 for(let i=0;i<170;i++){const t=i/170;add(.03+t*.9,(1-t*.93)*.9,t*TAU*5.5,gold,11,1);}
 for(let i=0;i<34;i++){const h=R()*.82;add(h,((1-h)*.9+.06)*.9,i*2.4,i%3?white:red,15,.4);}
-const snow=Array.from({length:90},()=>({x:R(),y:R(),s:2+R()*5,v:.0003+R()*.0008}));
+const treeSnow=Array.from({length:90},()=>({x:R(),y:R(),s:2+R()*5,v:.0003+R()*.0008}));
 function dot(img,px,py,size,alpha){x.globalAlpha=alpha;x.drawImage(img,px-size/2,py-size/2,size,size);}
 canvas.addEventListener('pointerdown',e=>{lastX=e.clientX;moved=0;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';});
 canvas.addEventListener('pointermove',e=>{
@@ -275,7 +275,7 @@ function drawTree(t){
  x.globalCompositeOperation='lighter';
  const th=Math.min(H*.66,W*1.35),half=Math.min(W*.42,th*.38),base=H*.5+th*.48,cx=W/2,k=Math.min(1,th/520);
  dot(gold,cx,base-th*.45,th*1.1,.07);
- snow.forEach(f=>{f.y=(f.y+f.v)%1;dot(white,f.x*W+Math.sin(t/1800+f.x*30)*12,f.y*H,f.s,.45);});
+ treeSnow.forEach(f=>{f.y=(f.y+f.v)%1;dot(white,f.x*W+Math.sin(t/1800+f.x*30)*12,f.y*H,f.s,.45);});
  if(lastX===null){angle+=speed;speed+=(.004-speed)*.03;}
  for(const p of pts){
   const a=p.a+angle,z=Math.sin(a)*p.r,persp=1+z*.16;
