@@ -352,7 +352,6 @@ function hideLetter() {
   window.setTimeout(() => { backdrop.hidden = true; lastFocus?.focus(); }, reducedMotion ? 0 : 420);
 }
 $('letter-open').addEventListener('click', openLetter);
-$('letter-open-inline').addEventListener('click', openLetter);
 closeLetter.addEventListener('click', hideLetter);
 backdrop.addEventListener('click', (event) => { if (event.target === backdrop) hideLetter(); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !backdrop.hidden) hideLetter(); });
