@@ -354,6 +354,7 @@ function drawTree(t){
  x.globalCompositeOperation='lighter';
  const th=Math.min(H*.66,W*1.35),half=Math.min(W*.42,th*.38),base=H*.5+th*.48,cx=W/2,k=Math.min(1,th/520);
  drawScenery(t,base,th,cx);
+ x.globalCompositeOperation='lighter';
  dot(gold,cx,base-th*.45,th*1.1,gameDone?.11:.025);
  treeSnow.forEach(f=>{f.y=(f.y+f.v)%1;dot(white,f.x*W+Math.sin(t/1800+f.x*30)*12,f.y*H,f.s,.45);});
  /* Static camera: no swipe or drag gesture. */
@@ -381,6 +382,7 @@ function drawTree(t){
   for(const f of goldFlakes){f.y+=f.v;f.x+=f.drift+Math.sin(t/700+f.phase)*.35;if(f.y>H+8){f.y=-8;f.x=R()*W;}x.globalAlpha=f.a;x.fillStyle='#f4d28b';x.beginPath();x.arc(f.x,f.y,f.r,0,TAU);x.fill();}
   x.globalAlpha=1;
  }
+ x.globalCompositeOperation='source-over';
  drawGifts(base,th,cx);
  sparks=sparks.filter(p=>(p.l-=.018)>0);
  sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.04;dot(gold,p.x,p.y,14*p.l,p.l);});
